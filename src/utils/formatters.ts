@@ -48,6 +48,16 @@ export function formatPriceDual(
   return { primaryDisplay, secondaryDisplay };
 }
 
+export function resolveAssetUrl(url: string): string {
+  if (!url) return '';
+  if (url.startsWith('/src/assets/')) {
+    const base = import.meta.env.BASE_URL || '/';
+    const normalizedBase = base.endsWith('/') ? base : `${base}/`;
+    return `${normalizedBase}${url.slice(1)}`;
+  }
+  return url;
+}
+
 export function buildWhatsAppUrl(phoneDigits: string, message: string): string {
   const cleanDigits = phoneDigits.replace(/[^0-9]/g, '');
   return `https://wa.me/${cleanDigits}?text=${encodeURIComponent(message)}`;

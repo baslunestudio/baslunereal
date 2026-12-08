@@ -22,6 +22,7 @@ import {
   formatPriceDual,
   getCityName,
   getLocalizedText,
+  resolveAssetUrl,
 } from '../utils/formatters';
 import { PropertyImage } from './PropertyImage';
 
@@ -405,7 +406,7 @@ export const PropertyDetailPage: React.FC<PropertyDetailPageProps> = ({
 
           <div className="relative flex-1 flex items-center justify-center max-w-5xl w-full mx-auto my-4">
             <img
-              src={currentImage}
+              src={resolveAssetUrl(currentImage)}
               alt={title}
               referrerPolicy="no-referrer"
               className="max-h-[75vh] w-auto object-contain rounded-lg"
